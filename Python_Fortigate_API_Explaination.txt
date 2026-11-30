@@ -1,0 +1,20 @@
+here import requests means I need to use the tool box to do something next it sees FORTIGATE_IP = and thinks I need to create a variable called FORTIGATE_IP then it store the 0.0.0.0 value in it, next it sees another variable and creates it i.e TOKEN and store the api token given in it next another variable url and then sees f"" string and thinks I need to replace {} -> with its value so it is replaced with 0.0.0.0 and store the entire https://0.0.0.0/api/v2/cmdb/firewall/policy value in url next it sees another variable response and then there is a function requests.get() which tell the firewall to fetch the data from url then there is  headers part where it authorizes with the firewall with the token given verify=False means ignore the certificate warning which is ok in lab environment but we need to keep it True for production environment next another variable result and store the entire response.json() we got from the firewall.
+print("=" * 60)
+print("FORTIGATE POLICY REPORT")
+print("=" * 60)
+are normal print commands
+print(f"Firewall Version : {result['version']}") 
+print(f"Firewall Serial  : {result['serial']}")
+print(f"Policy Count     : {result['matched_count']}") all these three print statement means -> replace whatever is inside {} to its value
+
+print() then print it
+
+next python sees for and thinks it needs to repeat something policy -> I'll create a temporary variable and in -> take things from result["results"] previously given json() data which is stored in result variable also inside that there is another results which is a list which it gets to know by looking at [ next normal print statement print("-" * 60)     print(f"Policy ID : {policy['policyid']}")
+    print(f"Name      : {policy['name']}")
+    print(f"Status    : {policy['status']}")
+    print(f"Action    : {policy['action']}")
+means replace whatever is inside {} which is at first iteration policy['name'] here the policy will have the data of results the List and Dictionaries and inside this it will check for dictionary with key as policyid and does this for the remaning statements next it will see print(
+        f"Src Intf  : "
+        f"{policy['srcintf'][0]['name']}"
+    )
+another print statement with f"" string Src Intf: now it will check for key srcintf now inside this list there we go to index 0 and inside that I need the name key and returns the value does this for the remaining statements.
